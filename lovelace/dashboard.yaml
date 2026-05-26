@@ -1,0 +1,216 @@
+# ============================================================
+# Dashboard Lovelace – IR Remote Manager (intégration HACS)
+#
+# Changements vs version package YAML :
+#   input_text.*     → text.*
+#   input_select.*   → select.*
+#   input_boolean.*  → switch.*
+#   script.ir_*      → ir_remote_manager.*
+#   homeassistant.update_entity → ir_remote_manager.reload
+# ============================================================
+
+- type: sections
+  title: IR Remote Manager
+  path: ir-manager
+  icon: mdi:remote-tv
+  max_columns: 3
+  cards: []
+  sections:
+
+    # ── Section 1 : Apprentissage ────────────────────────────────────────────
+    - type: grid
+      cards:
+        - type: entities
+          title: Apprendre Code IR
+          show_header_toggle: false
+          entities:
+            - type: divider
+
+            - entity: select.ir_selected_remote
+              name: 1. Telecommande cible
+
+            - entity: text.ir_new_button_name
+              name: 2. Nom du bouton
+
+            - entity: select.ir_learn_device
+              name: 3. Device Z2M capteur
+              icon: mdi:remote
+
+            - type: divider
+
+            - type: custom:paper-buttons-row
+              buttons:
+                - entity: switch.ir_learning_active
+                  name: Apprentissage
+                  tap_action:
+                    action: none
+                  hold_action:
+                    action: none
+                - entity: switch.ir_code_ready
+                  name: Code prêt
+                  tap_action:
+                    action: none
+                  hold_action:
+                    action: none
+
+            - type: divider
+
+            - entity: text.ir_status
+              name: Log
+              type: custom:multiple-entity-row
+
+            - type: divider
+
+            - type: custom:paper-buttons-row
+              buttons:
+                - type: button
+                  icon: mdi:content-save-edit
+                  name: Learn & Save
+                  tap_action:
+                    action: call-service
+                    service: ir_remote_manager.learn_and_save
+                - type: button
+                  icon: mdi:school
+                  name: Apprendre
+                  tap_action:
+                    action: call-service
+                    service: ir_remote_manager.start_learning
+                - type: button
+                  icon: mdi:content-save
+                  name: Sauvegarder
+                  tap_action:
+                    action: call-service
+                    service: ir_remote_manager.save_learned_code
+
+    # ── Section 2 : Envoi de code ────────────────────────────────────────────
+    - type: grid
+      cards:
+        - type: entities
+          title: Envoyer Code IR
+          show_header_toggle: false
+          entities:
+            - type: divider
+
+            - entity: select.ir_send_selected_remote
+              name: 1. Telecommande source
+
+            - entity: select.ir_send_selected_button
+              name: 2. Bouton
+
+            - entity: select.ir_send_device
+              name: 3. Device Z2M emetteur
+              icon: mdi:remote
+
+            - type: divider
+
+            - entity: text.ir_status
+              name: Log
+              type: custom:multiple-entity-row
+
+            - type: divider
+
+            - type: custom:paper-buttons-row
+              buttons:
+                - type: button
+                  icon: mdi:send
+                  name: Envoyer
+                  tap_action:
+                    action: call-service
+                    service: ir_remote_manager.send_code
+
+    # ── Section 3 : Gestion & Configuration ─────────────────────────────────
+    - type: grid
+      cards:
+        - type: entities
+          title: ⚙️ Gestion Remote HA & Z2M
+          entities:
+            - type: divider
+
+            - entity: sensor.ir_remotes_db
+              name: Nb telecommandes
+
+            - type: custom:paper-buttons-row
+              buttons:
+                - type: button
+                  name: Actualiser
+                  icon: mdi:refresh
+                  tap_action:
+                    action: call-service
+                    service: ir_remote_manager.reload
+
+            - type: divider
+
+            - entity: text.ir_new_remote_name
+              name: Nom de la telecommande a créer
+              icon: mdi:remote-tv
+
+            - type: custom:paper-buttons-row
+              buttons:
+                - type: button
+                  name: Ajouter
+                  icon: mdi:plus-thick
+                  tap_action:
+                    action: call-service
+                    service: ir_remote_manager.create_remote
+
+            - type: divider
+
+            - entity: select.ir_selected_remote
+              name: Telecommande
+              icon: mdi:remote-tv-off
+
+            - type: custom:paper-buttons-row
+              buttons:
+                - type: button
+                  name: Supprimer
+                  icon: mdi:delete
+                  tap_action:
+                    action: call-service
+                    service: ir_remote_manager.delete_remote
+
+            - entity: select.ir_selected_button
+              name: Bouton
+
+            - type: custom:paper-buttons-row
+              buttons:
+                - type: button
+                  name: Supprimer
+                  icon: mdi:delete-outline
+                  tap_action:
+                    action: call-service
+                    service: ir_remote_manager.delete_button
+
+            - type: divider
+
+            - entity: text.ir_config_new_zigbee_label
+              name: "Nom affichage (ex: IR Salon)"
+              icon: mdi:remote
+
+            - entity: text.ir_config_new_zigbee
+              name: "ID Zigbee (ex: 0x8c65a3...)"
+              icon: mdi:zigbee
+
+            - type: custom:paper-buttons-row
+              buttons:
+                - type: button
+                  name: Ajouter
+                  icon: mdi:plus-thick
+                  tap_action:
+                    action: call-service
+                    service: ir_remote_manager.add_zigbee
+
+            - type: divider
+
+            - entity: select.ir_delete_device
+              name: Appareil Z2M a supprimer
+              icon: mdi:remote-off
+
+            - type: custom:paper-buttons-row
+              buttons:
+                - type: button
+                  name: Supprimer
+                  icon: mdi:delete
+                  tap_action:
+                    action: call-service
+                    service: ir_remote_manager.del_zigbee
+

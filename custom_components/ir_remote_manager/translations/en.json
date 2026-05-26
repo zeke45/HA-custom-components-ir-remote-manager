@@ -1,0 +1,14 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "IR Remote Manager",
+        "description": "Add the IR Remote Manager integration. Only one instance is needed. Data is stored in `/config/ir_codes.json`."
+      }
+    },
+    "abort": {
+      "already_configured": "IR Remote Manager is already configured."
+    }
+  }
+}
+

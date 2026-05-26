@@ -1,0 +1,157 @@
+reload:
+  name: Recharger la base de données
+  description: Recharge le fichier ir_codes.json depuis le disque sans redémarrer HA.
+
+create_remote:
+  name: Créer une télécommande
+  description: >
+    Crée une nouvelle télécommande dans la base de données.
+    Si 'name' n'est pas fourni, utilise la valeur de text.ir_new_remote_name.
+  fields:
+    name:
+      name: Nom
+      description: Nom de la télécommande à créer.
+      required: false
+      selector:
+        text:
+
+delete_remote:
+  name: Supprimer une télécommande
+  description: >
+    Supprime une télécommande et tous ses boutons.
+    Si 'remote_name' n'est pas fourni, utilise select.ir_selected_remote.
+  fields:
+    remote_name:
+      name: Nom de la télécommande
+      description: Nom de la télécommande à supprimer.
+      required: false
+      selector:
+        text:
+
+save_button:
+  name: Sauvegarder un bouton IR
+  description: >
+    Associe un code IR à un bouton d'une télécommande.
+    Sans paramètres, utilise les valeurs courantes des entités select/text.
+  fields:
+    remote:
+      name: Télécommande
+      required: false
+      selector:
+        text:
+    button:
+      name: Nom du bouton
+      required: false
+      selector:
+        text:
+    code:
+      name: Code IR (base64)
+      required: false
+      selector:
+        text:
+
+delete_button:
+  name: Supprimer un bouton IR
+  description: >
+    Supprime un bouton d'une télécommande.
+    Sans paramètres, utilise select.ir_selected_remote et select.ir_selected_button.
+  fields:
+    remote:
+      name: Télécommande
+      required: false
+      selector:
+        text:
+    button:
+      name: Nom du bouton
+      required: false
+      selector:
+        text:
+
+add_zigbee:
+  name: Ajouter un appareil Z2M
+  description: >
+    Enregistre un appareil Zigbee2MQTT comme émetteur/récepteur IR.
+    Sans paramètres, utilise text.ir_config_new_zigbee_label et text.ir_config_new_zigbee.
+  fields:
+    label:
+      name: Nom affiché
+      description: Exemple "IR Salon"
+      required: false
+      selector:
+        text:
+    zigbee_id:
+      name: ID Zigbee
+      description: "Exemple : 0x8c65a3fffe602706"
+      required: false
+      selector:
+        text:
+
+del_zigbee:
+  name: Supprimer un appareil Z2M
+  description: >
+    Supprime un appareil Zigbee2MQTT de la liste.
+    Sans paramètre, utilise select.ir_delete_device.
+  fields:
+    label:
+      name: Nom affiché
+      required: false
+      selector:
+        text:
+
+start_learning:
+  name: Démarrer l'apprentissage IR
+  description: >
+    Active le mode apprentissage sur le device Z2M sélectionné (select.ir_learn_device)
+    et attend jusqu'à 20 secondes qu'un code IR soit capturé.
+    Met à jour switch.ir_learning_active, switch.ir_code_ready et text.ir_status.
+
+save_learned_code:
+  name: Sauvegarder le code appris
+  description: >
+    Sauvegarde le dernier code IR capturé dans la base de données.
+    Alias de save_button sans paramètres.
+  fields:
+    remote:
+      name: Télécommande
+      required: false
+      selector:
+        text:
+    button:
+      name: Nom du bouton
+      required: false
+      selector:
+        text:
+    code:
+      name: Code IR (base64)
+      required: false
+      selector:
+        text:
+
+learn_and_save:
+  name: Apprendre et sauvegarder
+  description: >
+    Lance l'apprentissage IR (start_learning) puis sauvegarde automatiquement
+    le code si un signal est capturé avant le timeout de 20 s.
+
+send_code:
+  name: Envoyer un code IR
+  description: >
+    Envoie un code IR stocké via MQTT au device Z2M sélectionné.
+    Sans paramètres, utilise les valeurs courantes des selects send_*.
+  fields:
+    remote:
+      name: Télécommande
+      required: false
+      selector:
+        text:
+    button:
+      name: Bouton
+      required: false
+      selector:
+        text:
+    device:
+      name: Device Z2M (label)
+      required: false
+      selector:
+        text:
+

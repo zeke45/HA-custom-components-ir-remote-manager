@@ -1,0 +1,12 @@
+{
+  "domain": "ir_remote_manager",
+  "name": "IR Remote Manager",
+  "version": "1.0.0",
+  "codeowners": [],
+  "config_flow": true,
+  "documentation": "https://github.com/your-repo/HA-custom-components-ir-remote-manager",
+  "iot_class": "local_polling",
+  "requirements": [],
+  "dependencies": []
+}
+
